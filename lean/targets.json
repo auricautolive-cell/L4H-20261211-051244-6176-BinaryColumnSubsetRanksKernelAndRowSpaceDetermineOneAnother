@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-051244-6176-BinaryColumnSubsetRanksKernelAndRowSpaceDetermineOneAnother",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $B,C\\in\\mathbb F_2^{k\\times n}$ be binary matrices of the same size (redundant rows allowed). For $S\\subseteq\\{1,\\dots,n\\}$ let $B[:,S]$ be the column submatrix on $S$, let $\\ker B=\\{x\\in\\mathbb F_2^n: Bx=0\\}$, and let $\\operatorname{Row}B$ be the $\\mathbb F_2$-span of the rows. Then the following are equivalent: (i) $\\operatorname{rk}B[:,S]=\\operatorname{rk}C[:,S]$ for every $S$; (ii) $\\ker B=\\ker C$; (iii) $\\operatorname{Row}B=\\operatorname{Row}C$. This holds for all $k,n$, including $k=0$, $n=0$ and $S=\\varnothing$.",
+          "title": "Binary column-subset ranks, kernel and row space determine one another",
+          "value": "It converts the cut-rank invariant at bipartite endpoints into equality of row spaces. It is a self-contained proof of the uniqueness of binary-matroid representations, which here also covers redundant rows. The statement is specific to the two-element field: the note shows it fails over the three-element field, and equal total rank is not enough even over the two-element field.\n\nThe number of vectors of the kernel supported inside a set of columns equals two to the power of the difference between the size of that set and the rank of the column submatrix on it, so the rank function determines these counts. By inclusion–exclusion it then determines, for each set of columns, the number of kernel vectors with support exactly that set, hence the kernel as a set. Finally the kernel is the orthogonal complement of the row space for the dot product on binary vectors of length equal to the number of columns, which links kernel and row space in both directions."
+        },
+        "zh": {
+          "statement": "设 $B,C\\in\\mathbb F_2^{k\\times n}$ 为同型二元矩阵(允许行冗余)。对 $S\\subseteq\\{1,\\dots,n\\}$,记 $B[:,S]$ 为 $B$ 在列集 $S$ 上的子矩阵,$\\ker B=\\{x\\in\\mathbb F_2^n: Bx=0\\}$,$\\operatorname{Row}B$ 为各行在 $\\mathbb F_2$ 上的张成空间。则下列三条等价:(i)对每个 $S$ 有 $\\operatorname{rk}B[:,S]=\\operatorname{rk}C[:,S]$;(ii)$\\ker B=\\ker C$;(iii)$\\operatorname{Row}B=\\operatorname{Row}C$。该结论对所有 $k,n$ 成立,包括 $k=0$、$n=0$ 与 $S=\\varnothing$。",
+          "title": "二元矩阵的列子集秩、核与行空间相互确定",
+          "value": "它把二部端点处的割秩不变量转化为行空间相等,并给出二元拟阵表示唯一性的自足证明(这里也涵盖行冗余的情形)。该命题特定于二元域:文中表明它在三元域上不成立,且即使在二元域上仅总秩相等也不够。\n\n核中支撑含于某个列集的向量个数等于二的幂,其指数为该列集的大小减去相应列子矩阵的秩,所以秩函数决定这些计数。由容斥原理可得对每个列集,支撑恰为该集合的核向量个数,从而核作为集合被决定。最后利用长度等于列数的二元向量上的点积,核是行空间的正交补,由此在核与行空间之间双向互推。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 142–146",
+        "path": "README.md",
+        "prior_credit": "A self-contained proof by Ma and Zhang of a known result: uniqueness of binary-matroid representation (Oxley, Matroid Theory, Proposition 6.6.5, attributed to Brylawski and Lucas, 1976).",
+        "revision": "897798d8cecba7bacc8cb8fb4fe8f1084801431e",
+        "sha256": "d0878de22e38844f3f7d37ac595bba87e2285fc433e747647c950901e892bfbe"
+      },
+      "state": "preparing",
+      "target_digest": "da891a70561318a4e3d70ec15da44a5fa249c360b1154ac4006d6223acf9dec7"
+    }
+  }
 }

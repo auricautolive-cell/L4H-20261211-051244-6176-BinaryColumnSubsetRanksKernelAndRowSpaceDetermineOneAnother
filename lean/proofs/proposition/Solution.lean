@@ -1,7 +1,5 @@
 import Target
 
-namespace ColumnCounts
-
 open Matrix
 
 private abbrev F := ZMod 2
@@ -196,7 +194,7 @@ private lemma row_eq_iff_kernel_eq (B C : Matrix (Fin k) (Fin n) F) :
     have hsame := congrArg D.orthogonal (hB.trans (h.trans hC.symm))
     simpa only [LinearMap.BilinForm.orthogonal_orthogonal hnd hr] using hsame
 
-private theorem equivalence (B C : Matrix (Fin k) (Fin n) F) :
+private theorem binary_rank_kernel_row_equivalence (B C : Matrix (Fin k) (Fin n) F) :
     List.TFAE
       [ ∀ S : Finset (Fin n), (KL.cols B S).rank = (KL.cols C S).rank,
         B.mulVecLin.ker = C.mulVecLin.ker,
@@ -206,8 +204,6 @@ private theorem equivalence (B C : Matrix (Fin k) (Fin n) F) :
   tfae_have 2 ↔ 3 := (row_eq_iff_kernel_eq B C).symm
   tfae_finish
 
-end ColumnCounts
-
 theorem wishpool_solution : wishpool_target_prop := by
   intro k n B C
-  exact ColumnCounts.equivalence B C
+  exact binary_rank_kernel_row_equivalence B C

@@ -24,6 +24,30 @@
           "value": "它把二部端点处的割秩不变量转化为行空间相等,并给出二元拟阵表示唯一性的自足证明(这里也涵盖行冗余的情形)。该命题特定于二元域:文中表明它在三元域上不成立,且即使在二元域上仅总秩相等也不够。\n\n核中支撑含于某个列集的向量个数等于二的幂,其指数为该列集的大小减去相应列子矩阵的秩,所以秩函数决定这些计数。由容斥原理可得对每个列集,支撑恰为该集合的核向量个数,从而核作为集合被决定。最后利用长度等于列数的二元向量上的点积,核是行空间的正交补,由此在核与行空间之间双向互推。"
         }
       },
+      "review": {
+        "boundary_cases": "$k=0$ or $n=0$ included; $S=\\varnothing$ included in the rank condition. The statement is specific to $\\mathbb F_2$: the note shows it fails over $\\mathbb F_3$ ($(1,1)$ vs $(1,2)$), and total rank alone is insufficient even over $\\mathbb F_2$.",
+        "correspondence": {
+          "conclusion": "Equivalence of the three conditions.",
+          "correspondence": "For all k, n and B, C over ZMod 2 of the same size, `List.TFAE` of (equal ranks of `B.submatrix id (coe : S → Fin n)` for every Finset S), (equal kernels of `mulVecLin`), and (equal spans of the rows) is precisely Lemma 3. No rank or size assumption is added; redundant rows and k = 0 or n = 0 are allowed as in the source.",
+          "definitions": "$B[:,S]$ is the column submatrix of $B$ on the columns in $S\\subseteq O=\\{1,\\dots,n\\}$; $\\ker B=\\{x\\in\\mathbb F_2^n: Bx=0\\}$; $\\Row B$ is the $\\mathbb F_2$-span of the rows of $B$.",
+          "hypotheses": "None beyond $B,C$ being binary matrices of the same size (redundant rows allowed).",
+          "reviewer": "site-review-hxJkj6TE6F2PZKojgt7xFMyiHRLD7VNPBhD_NaAOCcI",
+          "scope": "Original curated target direct-00423057f3e14b3961212e9f / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $B,C\\in\\mathbb F_2^{k\\times n}$ be binary matrices of the same size (redundant rows allowed). For $S\\subseteq\\{1,\\dots,n\\}$ let $B[:,S]$ be the column submatrix on $S$, let $\\ker B=\\{x\\in\\mathbb F_2^n: Bx=0\\}$, and let $\\operatorname{Row}B$ be the $\\mathbb F_2$-span of the rows. Then the following are equivalent: (i) $\\operatorname{rk}B[:,S]=\\operatorname{rk}C[:,S]$ for every $S$; (ii) $\\ker B=\\ker C$; (iii) $\\operatorname{Row}B=\\operatorname{Row}C$. This holds for all $k,n$, including $k=0$, $n=0$ and $S=\\varnothing$."
+        },
+        "dependencies": "Rank-nullity, supported-vector counting $N_B(S)=2^{|S|-\\rk B[:,S]}=\\sum_{T\\subseteq S}d_B(T)$, and $\\ker B=(\\Row B)^\\perp$ for the dot product on $\\mathbb F_2^n$; cf. Oxley, Prop. 6.6.5 (Brylawski-Lucas).",
+        "domains": "$k,n\\in\\mathbb N$; $B,C\\in\\mathbb F_2^{k\\times n}$; $S$ ranges over subsets of $\\{1,\\dots,n\\}$.",
+        "evidence": {
+          "audit_sha256": "3215c8f52e7345d987e14ad0ee3bf34c578bab73f4ee6a63d238078820d0b813",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d16b4e2641cf9b9dc55808029563d88a3ae940c54ee293cf0838d0ee96c22c79"
+        },
+        "nonvacuity": "Non-trivial instances: $B=(1,0)$, $C=(1,1)$ (all conditions fail together); $B=I_2$, $C=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$ (all hold).",
+        "preparer": "site-publication-897798d8cecba7bacc8cb8fb4fe8f1084801431e",
+        "reviewer": "site-review-hxJkj6TE6F2PZKojgt7xFMyiHRLD7VNPBhD_NaAOCcI",
+        "source_sha256": "d0878de22e38844f3f7d37ac595bba87e2285fc433e747647c950901e892bfbe",
+        "target_digest": "da891a70561318a4e3d70ec15da44a5fa249c360b1154ac4006d6223acf9dec7"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "897798d8cecba7bacc8cb8fb4fe8f1084801431e",
         "sha256": "d0878de22e38844f3f7d37ac595bba87e2285fc433e747647c950901e892bfbe"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "da891a70561318a4e3d70ec15da44a5fa249c360b1154ac4006d6223acf9dec7"
     }
   }
